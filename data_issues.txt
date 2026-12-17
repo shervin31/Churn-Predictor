@@ -1,0 +1,16 @@
+# Data issues
+
+| # | Problem | Where | Fix |
+|---|---------|-------|-----|
+| 1 | HasCrCard is identical to IsActiveMember on all 10,002 rows | accounts | Drop HasCrCard |
+| 2 | 3 salaries are -999999, a placeholder for missing | customers | Change to empty, fill with training median |
+| 3 | The same 3 customers have no age or surname | customers | Keep rows, fill age with training median |
+| 4 | France is written as France, French and FRA | customers | Change all to France |
+| 5 | Salary and balance are text with a € symbol | both | Remove € and convert to numbers |
+| 6 | Duplicate rows: 1 in customers, 2 in accounts | both | Remove duplicates |
+| 7 | Yes/No columns are stored as text | accounts | Convert to 1 and 0 |
+| 8 | Tenure is in both files | both | Keep one copy |
+
+## Noticed but not changed
+- Some salaries are very low (11.58 is the lowest). I can't prove they're wrong.
+- 3,618 account rows have a balance of 0. These look like real empty accounts.
