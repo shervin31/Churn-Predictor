@@ -1,0 +1,18 @@
+WITH grouped AS (
+  SELECT churned,
+         CASE
+           WHEN age IS NULL THEN 'Unknown'
+           WHEN age < 30 THEN 'Under 30'
+           WHEN age < 40 THEN '30-39'
+           WHEN age < 50 THEN '40-49'
+           WHEN age < 60 THEN '50-59'
+           ELSE '60+'
+         END AS age_group
+  FROM churn_db.customers
+)
+SELECT age_group,
+       COUNT(*) AS customers,
+       ROUND(100.0 * AVG(churned), 1) AS churn_pct
+FROM grouped
+GROUP BY age_group
+ORDER BY churn_pct DESC;
