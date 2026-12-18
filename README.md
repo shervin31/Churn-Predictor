@@ -1,4 +1,4 @@
-# 🏦 Bank Customer Churn Pipeline
+# 🏦 Bank Customer Churn Predictor 
 
 An AWS pipeline that cleans messy bank data, monitors itself, and predicts which customers are likely to leave.
 
